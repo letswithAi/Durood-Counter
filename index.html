@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durood Counter & Tracker</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest"
+        href="data:application/json;base64,ewogICJuYW1lIjogIkR1cm9vZCBDb3VudGVyICYgVHJhY2tlciIsCiAgInNob3J0X25hbWUiOiAiRHVyb29kQ291bnRlciIsCiAgImRlc2NyaXB0aW9uIjogIlRyYWNrIHlvdXIgRHVyb29kLWUtUGFrIHJlY2l0YXRpb24gcHJvZ3Jlc3MiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgInRoZW1lX2NvbG9yIjogIiMyNTc2MzkiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOGY5ZmEiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0YVdSMGFEMGlNVEk0SWlCb1pXbG5hSFE5SWpFeU9DSWdkbWxsZDBKdmVEMGlNQ0F3SURFeU9DQXhNamdpSUdobGJHNXpQU0pvZEhSd09pOHZkM2QzTG5jekxtOXlaUzh5TURBd0wzTjJaeUkrUEhCaGRHZ2daRDBpVFRZMElERWphREEwZGpjNWFEWjBkakk1YURZMGRqVXdZVFUyTFRVMmFERmpaQzQzSWwsZ05ERlNWeTR5TVE9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+
+    <style>
+        :root {
+            --primary-green: #257639;
+            --light-green: #34a853;
+            --gold: #d4af37;
+            --light-gold: #f4e7a1;
+            --cream: #fef7e0;
+            --dark-text: #2c3e50;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-gray) 100%);
+            min-height: 100vh;
+            color: var(--dark-text);
+        }
+
+        .islamic-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 118, 57, 0.3);
+        }
+
+        .islamic-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .islamic-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .main-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        .main-menu .dropdown-menu {
+            min-width: 200px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            border-radius: 15px 15px 0 0 !important;
+            border: none;
+            padding: 1.5rem;
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 118, 57, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            border: none;
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(37, 118, 57, 0.25);
+        }
+
+        .progress {
+            height: 25px;
+            border-radius: 12px;
+            background-color: #e9ecef;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            border-radius: 12px;
+            transition: width 1s ease-in-out;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .arabic-text {
+            font-size: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .islamic-header h1 {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .main-menu {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .export-section {
+            background: linear-gradient(135deg, var(--cream) 0%, white 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .menu-btn {
+            background: var(--primary-green);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 118, 57, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: var(--light-green);
+            transform: scale(1.1);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--cream);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Menu -->
+    <!-- <div class="main-menu">
+        <div class="dropdown">
+            <button class="menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <h6 class="dropdown-header">Menu Options</h6>
+                </li>
+                <li><a class="dropdown-item" href="#" onclick="showSetup()"><i class="fas fa-user-plus me-2"></i>New
+                        Setup</a></li>
+                <li><a class="dropdown-item" href="#" onclick="showDashboard()" id="dashboardMenuItem"><i
+                            class="fas fa-chart-line me-2"></i>Dashboard</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="#" onclick="exportData()"><i class="fas fa-download me-2"></i>Export
+                        Data</a></li>
+                <li><a class="dropdown-item" href="#" onclick="importData()"><i class="fas fa-upload me-2"></i>Import
+                        Data</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="#" onclick="resetAllData()"><i
+                            class="fas fa-trash me-2"></i>Reset All</a></li>
+            </ul>
+        </div>
+    </div> -->
+
+    <div class="islamic-header islamic-pattern">
+        <div class="container">
+            <h1 style="color: var(--primary-green);
+;"><i class="fas fa-mosque"></i> Durood Counter & Tracker</h1>
+            <p class="subtitle" style="color: var(--primary-green);
+;">Track your Durood-e-Pak recitation for Rabi-ul-Awwal</p>
+            <div class="arabic-text">صَلَّى اللهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Setup Section -->
+        <div id="setupSection" class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0"><i class="fas fa-user-plus"></i> Setup Your Durood Target</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="setupForm">
+                            <div class="mb-4">
+                                <label for="userName" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="userName" required
+                                    placeholder="Enter your name">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="targetSelect" class="form-label">Select Target</label>
+                                <select class="form-select" id="targetSelect">
+                                    <option value="">Choose a preset target...</option>
+                                    <option value="10000">10,000 Durood</option>
+                                    <option value="20000">20,000 Durood</option>
+                                    <option value="50000">50,000 Durood</option>
+                                    <option value="70000">70,000 Durood</option>
+                                    <option value="100000">100,000 Durood</option>
+                                    <option value="custom">Custom Target</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4 hidden" id="customTargetDiv">
+                                <label for="customTarget" class="form-label">Custom Target</label>
+                                <input type="number" class="form-control" id="customTarget" min="1"
+                                    placeholder="Enter your custom target">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="targetDate" class="form-label">Target Completion Date (12
+                                    Rabi-ul-Awwal)</label>
+                                <input type="date" class="form-control" id="targetDate" required>
+                            </div>
+
+                            <div id="calculationResult" class="alert alert-info hidden">
+                                <h5>Daily Requirement:</h5>
+                                <p id="dailyRequirement" class="mb-0"></p>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-play"></i> Start Tracking
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="hidden">
+            <!-- Stats Row -->
+            <div class="row mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTarget">0</div>
+                        <div class="stat-label">Total Target</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCompleted">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number" id="dailyRequired">0</div>
+                        <div class="stat-label">Daily Required</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number" id="remainingDays">0</div>
+                        <div class="stat-label">Days Left</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-chart-line"></i> Overall Progress</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress mb-3">
+                                <div class="progress-bar" id="overallProgress" role="progressbar" style="width: 0%">
+                                    <span id="progressText">0%</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Input Section -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Add Today's Count</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="dailyForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Quick Add:</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <button type="button" class="btn btn-outline-success"
+                                            onclick="addQuickCount(100)">+100</button>
+                                        <button type="button" class="btn btn-outline-success"
+                                            onclick="addQuickCount(500)">+500</button>
+                                        <button type="button" class="btn btn-outline-success"
+                                            onclick="addQuickCount(1000)">+1000</button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="todayCount" class="form-label">Durood Recited Today</label>
+                                    <input type="number" class="form-control" id="todayCount" min="0" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-save"></i> Save Progress
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-calendar-day"></i> Today's Progress</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="text-center">
+                                        <div class="stat-number" id="todayCompleted">0</div>
+                                        <div class="stat-label">Today's Count</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center">
+                                        <div class="stat-number" id="todayRemaining">0</div>
+                                        <div class="stat-label">Remaining Today</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" id="todayProgress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="export-section">
+                        <h4 class="mb-3"><i class="fas fa-download"></i> Export Your Progress</h4>
+                        <p class="text-muted">Generate a comprehensive PDF report of your Durood tracking progress</p>
+
+                        <!-- First button row -->
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <button id="exportPDF" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-file-pdf"></i> Download PDF Report
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Second button row -->
+                        <div class="row">
+                            <div class="col-12">
+                                <button id="clearData" class="btn btn-danger btn-lg" onclick="resetAllData()">
+                                    <i class="fas fa-trash"></i> Clear All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        // Global variables
+        let userData = {};
+        let dailyProgress = {};
+        let progressChart = null;
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function () {
+            loadUserData();
+            setupEventListeners();
+            checkExistingData();
+            registerServiceWorker();
+        });
+
+        // Service Worker Registration for PWA
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE_NAME = 'durood-counter-v1';
+                    const urlsToCache = [
+                        '/',
+                        'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css',
+                        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+                        'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js',
+                        'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js',
+                        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+                    ];
+
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => {
+                                    if (response) {
+                                        return response;
+                                    }
+                                    return fetch(event.request);
+                                })
+                        );
+                    });
+                `;
+
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('setupForm').addEventListener('submit', handleSetup);
+            document.getElementById('dailyForm').addEventListener('submit', handleDailyInput);
+            document.getElementById('targetSelect').addEventListener('change', handleTargetChange);
+            document.getElementById('exportPDF').addEventListener('click', exportToPDF);
+
+            // Auto-calculate when target date changes
+            document.getElementById('targetDate').addEventListener('change', calculateDaily);
+            document.getElementById('customTarget').addEventListener('input', calculateDaily);
+        }
+
+        // Handle target selection change
+        function handleTargetChange() {
+            const select = document.getElementById('targetSelect');
+            const customDiv = document.getElementById('customTargetDiv');
+
+            if (select.value === 'custom') {
+                customDiv.classList.remove('hidden');
+            } else {
+                customDiv.classList.add('hidden');
+                calculateDaily();
+            }
+        }
+
+        // Calculate daily requirement
+        function calculateDaily() {
+            const targetSelect = document.getElementById('targetSelect');
+            const customTarget = document.getElementById('customTarget');
+            const targetDate = document.getElementById('targetDate').value;
+            const resultDiv = document.getElementById('calculationResult');
+            const dailyReq = document.getElementById('dailyRequirement');
+
+            let target = 0;
+            if (targetSelect.value === 'custom') {
+                target = parseInt(customTarget.value) || 0;
+            } else {
+                target = parseInt(targetSelect.value) || 0;
+            }
+
+            if (target > 0 && targetDate) {
+                const today = new Date();
+                const endDate = new Date(targetDate);
+                const timeDiff = endDate.getTime() - today.getTime();
+                const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+                if (daysDiff > 0) {
+                    const daily = Math.ceil(target / daysDiff);
+                    dailyReq.textContent = `You need to recite ${daily.toLocaleString()} Durood per day for ${daysDiff} days to reach your target of ${target.toLocaleString()}.`;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    dailyReq.textContent = 'Please select a future date.';
+                    resultDiv.classList.remove('hidden');
+                }
+            } else {
+                resultDiv.classList.add('hidden');
+            }
+        }
+
+        // Handle setup form submission
+        function handleSetup(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value;
+            const targetSelect = document.getElementById('targetSelect');
+            const customTarget = document.getElementById('customTarget');
+            const targetDate = document.getElementById('targetDate').value;
+
+            let target = 0;
+            if (targetSelect.value === 'custom') {
+                target = parseInt(customTarget.value);
+            } else {
+                target = parseInt(targetSelect.value);
+            }
+
+            const today = new Date();
+            const endDate = new Date(targetDate);
+            const timeDiff = endDate.getTime() - today.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+            if (daysDiff <= 0) {
+                alert('Please select a future date for completion.');
+                return;
+            }
+
+            userData = {
+                name: name,
+                target: target,
+                targetDate: targetDate,
+                dailyRequired: Math.ceil(target / daysDiff),
+                startDate: today.toISOString().split('T')[0]
+            };
+
+            dailyProgress = {};
+
+            saveUserData();
+            showDashboard();
+            updateMenuItems();
+            requestNotificationPermission();
+        }
+
+        // Handle daily input
+        function handleDailyInput(e) {
+            e.preventDefault();
+
+            const todayCount = parseInt(document.getElementById('todayCount').value);
+            const today = new Date().toISOString().split('T')[0];
+
+            dailyProgress[today] = (dailyProgress[today] || 0) + todayCount;
+
+            saveUserData();
+            updateDashboard();
+
+            document.getElementById('todayCount').value = '';
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            try {
+                const storedUserData = localStorage.getItem('duroodUserData');
+                const storedDailyProgress = localStorage.getItem('duroodDailyProgress');
+
+                if (storedUserData) {
+                    userData = JSON.parse(storedUserData);
+                }
+
+                if (storedDailyProgress) {
+                    dailyProgress = JSON.parse(storedDailyProgress);
+                }
+            } catch (error) {
+                console.error('Error loading data from localStorage:', error);
+                userData = {};
+                dailyProgress = {};
+            }
+        }
+
+        // Save user data to localStorage
+        function saveUserData() {
+            try {
+                localStorage.setItem('duroodUserData', JSON.stringify(userData));
+                localStorage.setItem('duroodDailyProgress', JSON.stringify(dailyProgress));
+            } catch (error) {
+                console.error('Error saving data to localStorage:', error);
+                alert('Error saving data. Please check your browser storage settings.');
+            }
+        }
+
+        // Check if user has existing data
+        function checkExistingData() {
+            if (userData.name) {
+                showDashboard();
+                updateMenuItems();
+            } else {
+                showSetup();
+            }
+        }
+
+        // Show setup section
+        function showSetup() {
+            document.getElementById('setupSection').classList.remove('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            updateMenuItems();
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            if (!userData.name) {
+                alert('Please complete the setup first.');
+                showSetup();
+                return;
+            }
+
+            document.getElementById('setupSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            updateDashboard();
+            updateMenuItems();
+        }
+
+        // Update menu items based on current state
+        function updateMenuItems() {
+            const dashboardMenuItem = document.getElementById('dashboardMenuItem');
+            if (userData.name) {
+                dashboardMenuItem.style.display = 'block';
+            } else {
+                dashboardMenuItem.style.display = 'none';
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            // Calculate totals
+            const totalCompleted = Object.values(dailyProgress).reduce((sum, count) => sum + count, 0);
+            const today = new Date().toISOString().split('T')[0];
+            const todayCompleted = dailyProgress[today] || 0;
+
+            // Calculate remaining days
+            const endDate = new Date(userData.targetDate);
+            const currentDate = new Date();
+            const timeDiff = endDate.getTime() - currentDate.getTime();
+            const remainingDays = Math.max(0, Math.ceil(timeDiff / (1000 * 3600 * 24)));
+
+            // Update stats
+            document.getElementById('totalTarget').textContent = userData.target.toLocaleString();
+            document.getElementById('totalCompleted').textContent = totalCompleted.toLocaleString();
+            document.getElementById('dailyRequired').textContent = userData.dailyRequired.toLocaleString();
+            document.getElementById('remainingDays').textContent = remainingDays;
+
+            // Update today's progress
+            document.getElementById('todayCompleted').textContent = todayCompleted.toLocaleString();
+            document.getElementById('todayRemaining').textContent = Math.max(0, userData.dailyRequired - todayCompleted).toLocaleString();
+
+            // Update progress bars
+            const overallPercent = Math.min(100, (totalCompleted / userData.target) * 100);
+            const todayPercent = Math.min(100, (todayCompleted / userData.dailyRequired) * 100);
+
+            document.getElementById('overallProgress').style.width = overallPercent + '%';
+            document.getElementById('progressText').textContent = overallPercent.toFixed(1) + '%';
+            document.getElementById('todayProgress').style.width = todayPercent + '%';
+
+            // Update chart
+            updateChart();
+        }
+
+        // Update progress chart
+        function updateChart() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+
+            if (progressChart) {
+                progressChart.destroy();
+            }
+
+            // Prepare data for last 30 days
+            const dates = [];
+            const counts = [];
+            const targets = [];
+
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+
+                dates.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                counts.push(dailyProgress[dateStr] || 0);
+                targets.push(userData.dailyRequired);
+            }
+
+            progressChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Daily Progress',
+                        data: counts,
+                        borderColor: '#257639',
+                        backgroundColor: 'rgba(37, 118, 57, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Daily Target',
+                        data: targets,
+                        borderColor: '#d4af37',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Export to PDF function
+        function exportToPDF() {
+            try {
+                // Check if jsPDF is loaded
+                if (typeof window.jspdf === 'undefined') {
+                    alert('PDF library is loading. Please try again in a moment.');
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                // Calculate totals
+                const totalCompleted = Object.values(dailyProgress).reduce((sum, count) => sum + count, 0);
+                const completionPercent = ((totalCompleted / userData.target) * 100).toFixed(1);
+
+                // PDF Content with proper formatting
+                doc.setFontSize(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Durood Counter Progress Report', 20, 30);
+
+                doc.setFontSize(14);
+                doc.setFont('helvetica', 'normal');
+                doc.text(`Name: ${userData.name}`, 20, 50);
+                doc.text(`Target: ${userData.target.toLocaleString()} Durood`, 20, 65);
+                doc.text(`Completed: ${totalCompleted.toLocaleString()} Durood (${completionPercent}%)`, 20, 80);
+                doc.text(`Daily Required: ${userData.dailyRequired.toLocaleString()} Durood`, 20, 95);
+                doc.text(`Start Date: ${userData.startDate}`, 20, 110);
+                doc.text(`Target Date: ${userData.targetDate}`, 20, 125);
+                doc.text(`Generated: ${new Date().toLocaleDateString()}`, 20, 140);
+
+                // Add line separator
+                doc.setLineWidth(0.5);
+                doc.line(20, 150, 190, 150);
+
+                // Daily Progress Table
+                doc.setFontSize(16);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Daily Progress:', 20, 165);
+
+                let yPos = 180;
+                doc.setFontSize(10);
+                doc.setFont('helvetica', 'normal');
+
+                const sortedDates = Object.keys(dailyProgress).sort();
+                if (sortedDates.length === 0) {
+                    doc.text('No daily progress recorded yet.', 20, yPos);
+                    yPos += 15;
+                } else {
+                    sortedDates.forEach(date => {
+                        if (yPos > 270) {
+                            doc.addPage();
+                            yPos = 30;
+                        }
+                        const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                        doc.text(`${formattedDate}: ${dailyProgress[date].toLocaleString()} Durood`, 20, yPos);
+                        yPos += 12;
+                    });
+                }
+
+                // Summary on new page
+                doc.addPage();
+                doc.setFontSize(18);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Summary & Statistics', 20, 30);
+
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'normal');
+                const totalDays = Object.keys(dailyProgress).length;
+                const averageDaily = totalDays > 0 ? Math.round(totalCompleted / totalDays) : 0;
+                const remaining = userData.target - totalCompleted;
+
+                doc.text(`Total Days Tracked: ${totalDays}`, 20, 50);
+                doc.text(`Average Daily Progress: ${averageDaily.toLocaleString()} Durood`, 20, 65);
+                doc.text(`Remaining: ${remaining.toLocaleString()} Durood`, 20, 80);
+                doc.text(`Progress Percentage: ${completionPercent}%`, 20, 95);
+
+                // Calculate estimated completion
+                if (averageDaily > 0 && remaining > 0) {
+                    const estimatedDays = Math.ceil(remaining / averageDaily);
+                    const estimatedDate = new Date();
+                    estimatedDate.setDate(estimatedDate.getDate() + estimatedDays);
+                    doc.text(`Estimated Completion: ${estimatedDate.toLocaleDateString()}`, 20, 110);
+                }
+
+                // Add Islamic blessing
+                doc.setFontSize(16);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Dua', 20, 140);
+
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'normal');
+                doc.text('May Allah accept your efforts and grant you His blessings.', 20, 155);
+                doc.text('May your recitation of Durood bring you closer to Allah (SWT)', 20, 170);
+                doc.text('and the blessed Prophet Muhammad (PBUH).', 20, 185);
+
+                // Footer
+                doc.setFontSize(8);
+                doc.setTextColor(128, 128, 128);
+                doc.text('Generated by Durood Counter & Tracker', 20, 280);
+
+                // Save PDF with proper filename
+                const fileName = `Durood_Progress_${userData.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+
+                // Show success message
+                // setTimeout(() => {
+                //     alert('PDF report downloaded successfully!');
+                // }, 100);
+
+            } catch (error) {
+                console.error('PDF Export Error:', error);
+                alert('Error generating PDF. Please try again.');
+            }
+        }
+
+        // Reset all data
+        function resetAllData() {
+            if (confirm('Are you sure you want to reset all data? This action cannot be undone.')) {
+                try {
+                    localStorage.removeItem('duroodUserData');
+                    localStorage.removeItem('duroodDailyProgress');
+                    userData = {};
+                    dailyProgress = {};
+
+                    showSetup();
+                    document.getElementById('setupForm').reset();
+
+                    // Reset UI elements
+                    document.getElementById('customTargetDiv').classList.add('hidden');
+                    document.getElementById('calculationResult').classList.add('hidden');
+
+                    updateMenuItems();
+                    alert('All data has been reset successfully.');
+                } catch (error) {
+                    console.error('Error resetting data:', error);
+                    // alert('Error resetting data. Please try again.');
+                }
+            }
+        }
+
+        // Auto-set default date (30 days from now)
+        function setDefaultDate() {
+            const defaultDate = new Date();
+            defaultDate.setDate(defaultDate.getDate() + 30);
+            document.getElementById('targetDate').value = defaultDate.toISOString().split('T')[0];
+        }
+
+        // Call setDefaultDate on page load
+        window.addEventListener('load', setDefaultDate);
+
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+
+            // Show install button
+            const installButton = document.createElement('button');
+            installButton.textContent = 'Install App';
+            installButton.className = 'btn btn-outline-primary btn-sm position-fixed';
+            installButton.style.bottom = '20px';
+            installButton.style.left = '20px';
+            installButton.style.zIndex = '1000';
+
+            installButton.addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    installButton.remove();
+                });
+            });
+
+            document.body.appendChild(installButton);
+        });
+
+        // Notification permission and daily reminders
+        function requestNotificationPermission() {
+            if ('Notification' in window && navigator.serviceWorker) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        scheduleReminders();
+                    }
+                });
+            }
+        }
+
+        function scheduleReminders() {
+            // Schedule daily reminder at 9 AM
+            const now = new Date();
+            const reminder = new Date();
+            reminder.setHours(9, 0, 0, 0);
+
+            if (reminder <= now) {
+                reminder.setDate(reminder.getDate() + 1);
+            }
+
+            const timeUntilReminder = reminder.getTime() - now.getTime();
+
+            setTimeout(() => {
+                if (userData.name) {
+                    new Notification('Durood Reminder', {
+                        body: `Don't forget to recite your daily ${userData.dailyRequired} Durood today!`,
+                        icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjQiIGZpbGw9IiMyNTc2MzkiLz48L3N2Zz4='
+                    });
+                }
+                // Schedule next day
+                scheduleReminders();
+            }, timeUntilReminder);
+        }
+
+        // Backup and restore functionality
+        function exportData() {
+            if (!userData.name) {
+                alert('No data to export. Please complete the setup first.');
+                return;
+            }
+
+            const data = {
+                userData: userData,
+                dailyProgress: dailyProgress,
+                exportDate: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `durood_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            if (data.userData && data.dailyProgress) {
+                                userData = data.userData;
+                                dailyProgress = data.dailyProgress;
+                                saveUserData();
+                                if (userData.name) {
+                                    showDashboard();
+                                    updateMenuItems();
+                                }
+                                alert('Data imported successfully!');
+                            } else {
+                                alert('Invalid backup file format.');
+                            }
+                        } catch (error) {
+                            alert('Error reading backup file.');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+
+            input.click();
+        }
+
+        // Add quick count function
+        function addQuickCount(count) {
+            const input = document.getElementById('todayCount');
+            const currentValue = parseInt(input.value) || 0;
+            input.value = currentValue + count;
+        }
+
+        // Offline detection
+        window.addEventListener('online', () => {
+            console.log('Back online');
+        });
+
+        window.addEventListener('offline', () => {
+            console.log('Gone offline');
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + S to save daily progress
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                const form = document.getElementById('dailyForm');
+                if (form && !document.getElementById('dashboardSection').classList.contains('hidden')) {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            }
+
+            // Ctrl/Cmd + E to export PDF
+            if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                e.preventDefault();
+                if (!document.getElementById('dashboardSection').classList.contains('hidden')) {
+                    exportToPDF();
+                }
+            }
+
+            // Ctrl/Cmd + N for new setup
+            if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                e.preventDefault();
+                showSetup();
+            }
+
+            // Ctrl/Cmd + D for dashboard
+            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                e.preventDefault();
+                if (userData.name) {
+                    showDashboard();
+                }
+            }
+        });
+
+        // Ensure PDF library is loaded before allowing export
+        document.getElementById('exportPDF').addEventListener('click', function () {
+            if (typeof window.jspdf === 'undefined') {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading PDF Library...';
+                this.disabled = true;
+
+                // Try to reload the library
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                script.onload = () => {
+                    this.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF Report';
+                    this.disabled = false;
+                    exportToPDF();
+                };
+                script.onerror = () => {
+                    this.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF Report';
+                    this.disabled = false;
+                    alert('Failed to load PDF library. Please refresh the page and try again.');
+                };
+                document.head.appendChild(script);
+            }
+        });
+
+        // Storage event listener for cross-tab synchronization
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'duroodUserData' || e.key === 'duroodDailyProgress') {
+                loadUserData();
+                if (userData.name && !document.getElementById('dashboardSection').classList.contains('hidden')) {
+                    updateDashboard();
+                }
+                updateMenuItems();
+            }
+        });
+
+        // Auto-save functionality
+        function enableAutoSave() {
+            setInterval(() => {
+                if (userData.name) {
+                    saveUserData();
+                }
+            }, 30000); // Auto-save every 30 seconds
+        }
+
+        // Enable auto-save
+        enableAutoSave();
+    </script>
+</body>
+
+</html>
